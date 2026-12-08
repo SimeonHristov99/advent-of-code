@@ -1,2 +1,3 @@
-# advent-of-code
+# Advent of Code
+
 Repo with solutions to Advent of Code problems.
