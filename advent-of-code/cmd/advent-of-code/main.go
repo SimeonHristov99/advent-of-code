@@ -19,6 +19,10 @@ func parseArgs(args []string) (int, error) {
 }
 
 func main() {
-	year, _ := parseArgs(os.Args[1:])
-	fmt.Printf("Executing year=%d\n", year)
+	year, err := parseArgs(os.Args[1:])
+	if err != nil {
+		fmt.Println(err)
+	} else {
+		fmt.Printf("Executing year=%d\n", year)
+	}
 }
