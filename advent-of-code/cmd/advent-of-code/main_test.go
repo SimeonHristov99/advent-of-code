@@ -116,4 +116,26 @@ func TestMain(t *testing.T) {
 			t.Fatalf("actualText=%q, expectedText=%q", actualText, expectedText)
 		}
 	})
+
+	t.Run("test_when_year_is_invalid_then_prints_error", func(t *testing.T) {
+		// Arrange
+		expectedYear := "advent"
+		expectedErrorMessage := "invalid value"
+		unexpectedErrorMessage := "Executing year"
+
+		initalArgs := os.Args
+		defer func() { os.Args = initalArgs }()
+		os.Args = []string{initalArgs[0], fmt.Sprintf("-year=%s", expectedYear)}
+
+		// Act
+		actualErrorMessage := captureOutput(t, main)
+
+		// Assert
+		if !strings.Contains(actualErrorMessage, expectedErrorMessage) {
+			t.Fatalf("actual=%q, expected=%q", actualErrorMessage, expectedErrorMessage)
+		}
+		if strings.Contains(actualErrorMessage, unexpectedErrorMessage) {
+			t.Fatalf("Saw `%s` unexpectedly!", unexpectedErrorMessage)
+		}
+	})
 }
