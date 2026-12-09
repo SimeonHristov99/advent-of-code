@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"io"
 	"os"
 	"testing"
@@ -38,16 +39,17 @@ func captureOutput(t *testing.T, fn func()) string {
 }
 
 func TestMain(t *testing.T) {
-	t.Run("test_when_executed_then_prints_hello_world", func(t *testing.T) {
+	t.Run("test_when_executed_then_prints_year", func(t *testing.T) {
 		// Arrange
-		expected := "Hello, world!\n"
+		expectedYear := 2024
+		expectedText := fmt.Sprintf("Executing year=%d\n", expectedYear)
 
 		// Act
-		actual := captureOutput(t, main)
+		actualText := captureOutput(t, main)
 
 		// Assert
-		if actual != expected {
-			t.Errorf("actual=%q, expected=%q", actual, expected)
+		if actualText != expectedText {
+			t.Errorf("actualText=%q, expectedText=%q", actualText, expectedText)
 		}
 	})
 }
