@@ -6,20 +6,21 @@ import (
 	"os"
 )
 
-func parseArgs(args []string) (int, error) {
+func parseArgs(args []string) (int, int, error) {
 	fs := flag.NewFlagSet("advent-of-code", flag.ContinueOnError)
 
 	year := fs.Int("year", 0, "Year of AoC")
+	day := fs.Int("day", 0, "Day of AoC")
 
 	if err := fs.Parse(args); err != nil {
-		return 0, err
+		return 0, 0, err
 	}
 
-	return *year, nil
+	return *year, *day, nil
 }
 
 func main() {
-	year, err := parseArgs(os.Args[1:])
+	year, _, err := parseArgs(os.Args[1:])
 	if err != nil {
 		fmt.Println(err)
 	} else {

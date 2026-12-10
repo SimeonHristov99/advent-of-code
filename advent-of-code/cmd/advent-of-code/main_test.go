@@ -40,13 +40,14 @@ func captureOutput(t *testing.T, fn func()) string {
 }
 
 func TestParseArgs(t *testing.T) {
-	t.Run("test_when_year_passed_then_returns_it", func(t *testing.T) {
+	t.Run("test_when_year_and_day_passed_then_returns_them", func(t *testing.T) {
 		// Arrange
 		expectedYear := 2025
-		args := []string{fmt.Sprintf("-year=%d", expectedYear)}
+		expectedDay := 10
+		args := []string{fmt.Sprintf("-year=%d", expectedYear), fmt.Sprintf("-day=%d", expectedDay)}
 
 		// Act
-		actualYear, err := parseArgs(args)
+		actualYear, actualDay, err := parseArgs(args)
 
 		// Assert
 		if err != nil {
@@ -54,6 +55,9 @@ func TestParseArgs(t *testing.T) {
 		}
 		if actualYear != expectedYear {
 			t.Fatalf("actualYear=%d, expectedYear=%d", actualYear, expectedYear)
+		}
+		if actualDay != expectedDay {
+			t.Fatalf("actualDay=%d, expectedDay=%d", actualDay, expectedDay)
 		}
 	})
 
@@ -67,7 +71,7 @@ func TestParseArgs(t *testing.T) {
 		args := []string{fmt.Sprintf("-year=%q", invalidYear)}
 
 		// Act
-		actualYear, err := parseArgs(args)
+		actualYear, _, err := parseArgs(args)
 		actualErrorMessage := err.Error()
 
 		// Assert
